@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Реєстрація | NetLine</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" href="index.html">Net<span>Line</span></a>
+            <nav aria-label="Основна навігація">
+        <a href="index.html">Головна</a>
+        <a href="catalog.html">Тарифи</a>
+        <a href="about.html">Про нас</a>
+        <a href="register.html" aria-current="page">Реєстрація</a>
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+        <section class="section form-section">
+            <h1>Реєстрація</h1>
+            <p>Заповніть форму та оберіть бажаний тариф.</p>
+            <form class="card registration" action="register.html#demo" method="get">
+                <!-- На КП №1 поля не мають name, тому дані не передаються. -->
+                <label for="username">Ім'я користувача</label>
+                <input id="username" type="text" required minlength="3" maxlength="40" autocomplete="off" placeholder="Ваше ім'я">
+                <label for="email">Електронна пошта</label>
+                <input id="email" type="email" required maxlength="100" autocomplete="off" placeholder="name@example.com">
+                <label for="password">Пароль (від 8 символів, щонайменше одна цифра)</label>
+                <input id="password" type="password" required minlength="8" maxlength="64" pattern=".*[0-9].*" title="Щонайменше одна цифра" autocomplete="new-password" placeholder="Введіть тестовий пароль">
+                <label for="tariff">Бажаний тариф</label>
+                <select id="tariff" required>
+                    <option value="">Оберіть тариф</option>
+                        <option value="1">Старт — 50 Мбіт/с</option>
+                        <option value="2">Домашній — 100 Мбіт/с</option>
+                        <option value="3">Комфорт — 200 Мбіт/с</option>
+                        <option value="4">Активний — 300 Мбіт/с</option>
+                        <option value="5">Швидкий — 500 Мбіт/с</option>
+                        <option value="6">Гігабіт — 1000 Мбіт/с</option>
+                </select>
+                <button class="button" type="submit">Зареєструватися</button>
+                <p class="muted">Демонстраційна форма: дані не зберігаються та не надсилаються на сервер.</p>
+                <p id="demo" class="notice" role="status">Перевірку форми пройдено. Реєстрація буде доступна на наступному етапі.</p>
+            </form>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>© 2026 NetLine · Навчальний проєкт</p>
+            <a href="about.html">Контакти</a>
+        </div>
+    </footer>
+</body>
+</html>

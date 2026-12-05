@@ -1,0 +1,107 @@
+/* Спільні стилі всіх сторінок */
+@font-face {
+    font-family: NetSans;
+    src: local("Arial"), local("Liberation Sans");
+    font-display: swap;
+}
+:root {
+    --blue: #245b9d;
+    --dark: #1e324b;
+    --muted: #52647a;
+    --line: #d8e1ec;
+    --background: #f4f7fb;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--background);
+    color: var(--dark);
+    font-family: NetSans, Arial, sans-serif;
+    line-height: 1.5;
+}
+.container { width: min(1100px, 92%); margin: 0 auto; }
+main { flex: 1; }
+a { color: var(--blue); }
+h1, h2, h3, p { margin: 0 0 12px; }
+h1 { font-size: 36px; line-height: 1.2; }
+h2 { font-size: 24px; }
+h3 { font-size: 20px; }
+.site-header, .site-footer { background: white; }
+.site-header { border-bottom: 1px solid var(--line); }
+.header-inner, .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+}
+.logo { font-size: 26px; font-weight: bold; color: var(--dark); text-decoration: none; }
+.logo span { color: var(--blue); }
+nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+nav a { color: var(--dark); text-decoration: none; padding: 4px 0; }
+nav a:hover, nav a[aria-current="page"] { color: var(--blue); text-decoration: underline; text-underline-offset: 4px; }
+.site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.site-footer p { margin: 0; }
+.hero, .detail {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    align-items: center;
+    gap: 24px;
+    padding: 32px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: white;
+}
+.hero { margin-top: 32px; }
+.hero p, .intro { max-width: 690px; }
+.hero img, .detail img { display: block; width: 100%; max-width: 320px; height: auto; margin: auto; }
+.eyebrow { color: var(--blue); font-size: 14px; font-weight: bold; margin-bottom: 8px; }
+.section { padding: 28px 0 36px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.two-columns { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.card { background: white; border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+.card p:last-child { margin-bottom: 0; }
+.tariff { display: flex; flex-direction: column; }
+.speed { font-size: 30px; font-weight: bold; color: var(--blue); line-height: 1.2; }
+.speed small { font-size: 16px; }
+.tariff-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); }
+.text-link { font-weight: bold; }
+.button { display: inline-block; padding: 11px 20px; border: 0; border-radius: 6px; background: var(--blue); color: white; text-decoration: none; font: inherit; font-weight: bold; cursor: pointer; }
+.button:hover { background: #19477e; }
+.detail { margin-top: 16px; }
+.specs { margin: 20px 0; }
+.specs div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding: 8px 0; }
+.specs dd { margin: 0; font-weight: bold; }
+.form-section { max-width: 550px; margin: auto; }
+.registration { display: flex; flex-direction: column; gap: 8px; }
+label { font-weight: bold; }
+input, select { width: 100%; padding: 10px; border: 1px solid #a3b1c2; border-radius: 5px; background: white; color: var(--dark); font: inherit; margin-bottom: 5px; }
+input:focus, select:focus, a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.muted { color: var(--muted); font-size: 14px; }
+.notice { display: none; padding: 10px; background: #e6eef9; }
+.notice:target { display: block; }
+/* Планшет */
+@media (max-width: 900px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .hero, .detail { padding: 24px; }
+}
+/* Телефон */
+@media (max-width: 600px) {
+    .header-inner, .footer-inner { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 0; }
+    nav { gap: 5px 15px; font-size: 15px; }
+    .grid, .two-columns, .hero, .detail { grid-template-columns: 1fr; }
+    .hero, .detail { padding: 18px; gap: 12px; }
+    .hero { margin-top: 18px; }
+    .hero img, .detail img { max-width: 210px; }
+    .section { padding: 20px 0 24px; }
+    h1 { font-size: 28px; }
+    h2 { font-size: 21px; }
+    .card { padding: 14px; }
+    .grid { gap: 10px; }
+    .tariff p { margin-bottom: 6px; }
+    .tariff h2 { margin-bottom: 5px; }
+    .tariff-bottom { padding-top: 8px; }
+}
