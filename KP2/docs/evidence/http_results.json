@@ -1,0 +1,399 @@
+[
+  {
+    "method": "GET",
+    "url": "/api/tariffs",
+    "expected": 200,
+    "actual": 200,
+    "request": null,
+    "response": [
+      {
+        "id": 1,
+        "category_id": 1,
+        "name": "Старт",
+        "speed": 50,
+        "price": 180,
+        "description": "Для пошти, навчання та перегляду сайтів.",
+        "category": "Базовий"
+      },
+      {
+        "id": 2,
+        "category_id": 1,
+        "name": "Домашній",
+        "speed": 100,
+        "price": 220,
+        "description": "Для щоденного користування інтернетом.",
+        "category": "Базовий"
+      },
+      {
+        "id": 3,
+        "category_id": 2,
+        "name": "Комфорт",
+        "speed": 200,
+        "price": 280,
+        "description": "Для відео, роботи та кількох пристроїв.",
+        "category": "Оптимальний"
+      },
+      {
+        "id": 4,
+        "category_id": 2,
+        "name": "Активний",
+        "speed": 300,
+        "price": 330,
+        "description": "Для онлайн-ігор та потокового відео.",
+        "category": "Оптимальний"
+      },
+      {
+        "id": 5,
+        "category_id": 3,
+        "name": "Швидкий",
+        "speed": 500,
+        "price": 400,
+        "description": "Для великих файлів та всієї родини.",
+        "category": "Преміум"
+      },
+      {
+        "id": 6,
+        "category_id": 3,
+        "name": "Гігабіт",
+        "speed": 1000,
+        "price": 550,
+        "description": "Для інтенсивного користування мережею.",
+        "category": "Преміум"
+      }
+    ],
+    "authorization": null
+  },
+  {
+    "method": "GET",
+    "url": "/api/categories",
+    "expected": 200,
+    "actual": 200,
+    "request": null,
+    "response": [
+      {
+        "id": 1,
+        "name": "Базовий"
+      },
+      {
+        "id": 2,
+        "name": "Оптимальний"
+      },
+      {
+        "id": 3,
+        "name": "Преміум"
+      }
+    ],
+    "authorization": null
+  },
+  {
+    "method": "GET",
+    "url": "/api/tariffs/9999",
+    "expected": 404,
+    "actual": 404,
+    "request": null,
+    "response": {
+      "detail": "Запис не знайдено"
+    },
+    "authorization": null
+  },
+  {
+    "method": "POST",
+    "url": "/api/register",
+    "expected": 201,
+    "actual": 201,
+    "request": {
+      "name": "Тестовий користувач",
+      "email": "qa@netline.example",
+      "password": "[приховано]",
+      "tariff_id": 1
+    },
+    "response": {
+      "id": 2,
+      "name": "Тестовий користувач",
+      "email": "qa@netline.example",
+      "tariff_id": 1
+    },
+    "authorization": null
+  },
+  {
+    "method": "POST",
+    "url": "/api/register",
+    "expected": 409,
+    "actual": 409,
+    "request": {
+      "name": "Тестовий користувач",
+      "email": "qa@netline.example",
+      "password": "[приховано]",
+      "tariff_id": 1
+    },
+    "response": {
+      "detail": "Конфлікт даних: дублювання або пов’язаний запис."
+    },
+    "authorization": null
+  },
+  {
+    "method": "POST",
+    "url": "/api/register",
+    "expected": 400,
+    "actual": 400,
+    "request": {
+      "name": "Тестовий користувач",
+      "email": "bad",
+      "password": "[приховано]",
+      "tariff_id": 1
+    },
+    "response": {
+      "detail": "Некоректні вхідні дані",
+      "errors": [
+        {
+          "field": "body.email",
+          "message": "Value error, Некоректна електронна пошта"
+        }
+      ]
+    },
+    "authorization": null
+  },
+  {
+    "method": "POST",
+    "url": "/api/login",
+    "expected": 401,
+    "actual": 401,
+    "request": {
+      "email": "qa@netline.example",
+      "password": "[приховано]"
+    },
+    "response": {
+      "detail": "Неправильна пошта або пароль"
+    },
+    "authorization": null
+  },
+  {
+    "method": "POST",
+    "url": "/api/login",
+    "expected": 200,
+    "actual": 200,
+    "request": {
+      "email": "qa@netline.example",
+      "password": "[приховано]"
+    },
+    "response": {
+      "access_token": "[приховано: JWT видано]",
+      "token_type": "bearer",
+      "name": "Тестовий користувач"
+    },
+    "authorization": null
+  },
+  {
+    "method": "GET",
+    "url": "/api/me",
+    "expected": 200,
+    "actual": 200,
+    "request": null,
+    "response": {
+      "id": 2,
+      "name": "Тестовий користувач",
+      "email": "qa@netline.example",
+      "tariff_id": 1,
+      "role": "user"
+    },
+    "authorization": "Bearer (приховано)"
+  },
+  {
+    "method": "GET",
+    "url": "/api/me",
+    "expected": 401,
+    "actual": 401,
+    "request": null,
+    "response": {
+      "detail": "Потрібно увійти"
+    },
+    "authorization": null
+  },
+  {
+    "method": "POST",
+    "url": "/api/categories",
+    "expected": 403,
+    "actual": 403,
+    "request": {
+      "name": "Тест"
+    },
+    "response": {
+      "detail": "Потрібні права адміністратора"
+    },
+    "authorization": "Bearer (приховано)"
+  },
+  {
+    "method": "POST",
+    "url": "/api/login",
+    "expected": 200,
+    "actual": 200,
+    "request": {
+      "email": "admin@netline.example",
+      "password": "[приховано]"
+    },
+    "response": {
+      "access_token": "[приховано: JWT видано]",
+      "token_type": "bearer",
+      "name": "Адміністратор"
+    },
+    "authorization": null
+  },
+  {
+    "method": "POST",
+    "url": "/api/categories",
+    "expected": 201,
+    "actual": 201,
+    "request": {
+      "name": "Тестова"
+    },
+    "response": {
+      "id": 4,
+      "name": "Тестова"
+    },
+    "authorization": "Bearer (приховано)"
+  },
+  {
+    "method": "GET",
+    "url": "/api/categories/4",
+    "expected": 200,
+    "actual": 200,
+    "request": null,
+    "response": {
+      "id": 4,
+      "name": "Тестова"
+    },
+    "authorization": null
+  },
+  {
+    "method": "PUT",
+    "url": "/api/categories/4",
+    "expected": 200,
+    "actual": 200,
+    "request": {
+      "name": "Тестова 2"
+    },
+    "response": {
+      "id": 4,
+      "name": "Тестова 2"
+    },
+    "authorization": "Bearer (приховано)"
+  },
+  {
+    "method": "POST",
+    "url": "/api/tariffs",
+    "expected": 201,
+    "actual": 201,
+    "request": {
+      "category_id": 4,
+      "name": "Тестовий тариф",
+      "speed": 42,
+      "price": 123,
+      "description": "Тест CRUD"
+    },
+    "response": {
+      "id": 7,
+      "category_id": 4,
+      "name": "Тестовий тариф",
+      "speed": 42,
+      "price": 123,
+      "description": "Тест CRUD",
+      "category": "Тестова 2"
+    },
+    "authorization": "Bearer (приховано)"
+  },
+  {
+    "method": "GET",
+    "url": "/api/tariffs/7",
+    "expected": 200,
+    "actual": 200,
+    "request": null,
+    "response": {
+      "id": 7,
+      "category_id": 4,
+      "name": "Тестовий тариф",
+      "speed": 42,
+      "price": 123,
+      "description": "Тест CRUD",
+      "category": "Тестова 2"
+    },
+    "authorization": null
+  },
+  {
+    "method": "PUT",
+    "url": "/api/tariffs/7",
+    "expected": 200,
+    "actual": 200,
+    "request": {
+      "category_id": 4,
+      "name": "Тестовий тариф",
+      "speed": 42,
+      "price": 140,
+      "description": "Тест CRUD"
+    },
+    "response": {
+      "id": 7,
+      "category_id": 4,
+      "name": "Тестовий тариф",
+      "speed": 42,
+      "price": 140,
+      "description": "Тест CRUD",
+      "category": "Тестова 2"
+    },
+    "authorization": "Bearer (приховано)"
+  },
+  {
+    "method": "DELETE",
+    "url": "/api/categories/4",
+    "expected": 409,
+    "actual": 409,
+    "request": null,
+    "response": {
+      "detail": "Конфлікт даних: дублювання або пов’язаний запис."
+    },
+    "authorization": "Bearer (приховано)"
+  },
+  {
+    "method": "DELETE",
+    "url": "/api/tariffs/7",
+    "expected": 200,
+    "actual": 200,
+    "request": null,
+    "response": {
+      "deleted": 7
+    },
+    "authorization": "Bearer (приховано)"
+  },
+  {
+    "method": "GET",
+    "url": "/api/tariffs/7",
+    "expected": 404,
+    "actual": 404,
+    "request": null,
+    "response": {
+      "detail": "Запис не знайдено"
+    },
+    "authorization": null
+  },
+  {
+    "method": "DELETE",
+    "url": "/api/categories/4",
+    "expected": 200,
+    "actual": 200,
+    "request": null,
+    "response": {
+      "deleted": 4
+    },
+    "authorization": "Bearer (приховано)"
+  },
+  {
+    "method": "GET",
+    "url": "/api/categories/4",
+    "expected": 404,
+    "actual": 404,
+    "request": null,
+    "response": {
+      "detail": "Запис не знайдено"
+    },
+    "authorization": null
+  }
+]

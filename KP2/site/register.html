@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Реєстрація | NetLine</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" href="index.html">Net<span>Line</span></a>
+            <nav aria-label="Основна навігація">
+        <a href="index.html">Головна</a>
+        <a href="catalog.html">Тарифи</a>
+        <a href="about.html">Про нас</a>
+        <a href="register.html" aria-current="page">Реєстрація</a>
+            <a href="login.html">Вхід</a>
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+        <section class="section form-section">
+            <h1>Реєстрація</h1>
+            <p>Заповніть форму та оберіть бажаний тариф.</p>
+            <form class="card registration" id="register-form" method="post">
+                <!-- КП №2: JavaScript передає значення через POST /api/register. -->
+                <label for="username">Ім'я користувача</label>
+                <input id="username" name="name" type="text" required minlength="3" maxlength="40" autocomplete="off" placeholder="Ваше ім'я">
+                <label for="email">Електронна пошта</label>
+                <input id="email" name="email" type="email" required maxlength="100" autocomplete="off" placeholder="name@example.com">
+                <label for="password">Пароль (від 8 символів, щонайменше одна цифра)</label>
+                <input id="password" name="password" type="password" required minlength="8" maxlength="64" pattern=".*[0-9].*" title="Щонайменше одна цифра" autocomplete="new-password" placeholder="Введіть тестовий пароль">
+                <label for="tariff">Бажаний тариф</label>
+                <select id="tariff" name="tariff_id" required>
+                    <option value="">Оберіть тариф</option>
+                </select>
+                <button class="button" type="submit" disabled>Зареєструватися</button>
+                <p class="muted">Навчальний проєкт: використовуйте лише тестові дані.</p>
+                <p id="state" role="status">Завантаження тарифів…</p>
+                <p><a href="login.html">Вже є обліковий запис? Увійти</a></p>
+            </form>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>© 2026 NetLine · Навчальний проєкт</p>
+            <a href="about.html">Контакти</a>
+        </div>
+    </footer>
+    <script src="assets/js/main.js" defer></script>
+</body>
+</html>
