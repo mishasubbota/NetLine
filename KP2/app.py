@@ -188,5 +188,5 @@ def delete_tariff(item_id: int, admin=Depends(admin_only)):
             raise HTTPException(404,'Тариф не знайдено')
         return {'deleted':item_id}
 
-# Підключаємо клієнт після API, щоб маршрути /api не перекривалися.
+# Підключаємо клієнт після API, щоб маршрути /api не перекривалися. 
 app.mount('/',StaticFiles(directory=Path(__file__).resolve().parent/'site',html=True),name='site')
