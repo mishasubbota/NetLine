@@ -23,7 +23,7 @@ python start.py
 
 ## Результати та документація
 - 13 unit + 13 API (26 виконань Pytest), 26 Passed; statement coverage app.py 94%, db.py 97%, разом 95%. Журнал `docs/kp3/evidence/pytest.txt`, зображення фактичного виводу `pytest_output.png`.
-- `docs/kp3/test_plan.md`, `manual_cases.md`, `bug_report.md`, `defense.md` — тест-план, ручні кейси, дефект, підготовка до захисту.
-- HTTP-перевірки `http_observations.json`; браузерні сценарії TC-01–07 заблоковано політикою середовища, їх потрібно виконати вручну на ПК. TC-08 підтверджено HTTP-клієнтом, повторіть у Swagger. Не плутати перевірку API з ручною перевіркою UI.
-- Jira: https://netine.atlassian.net/jira/software/projects/KAN/boards/2. Реальні Git-коміти, посилання репозиторію і картку BUG-01 внесіть у спільний проєкт; у цьому комплекті Jira не змінювалась.
+- `docs/kp3/test_plan.md`, `manual_cases.md`, `bug_report.md` — тест-план, ручні кейси та дефект. `docs/NetLine.postman_collection.json` — колекція ручних API-запитів.
+- HTTP-перевірки: `docs/kp3/evidence/http_observations.json`. Ручні сценарії TC-01–07 не підтверджено в браузері через обмеження тестового середовища; TC-08 підтверджено HTTP-клієнтом, але не через Swagger. Статуси ручних перевірок наведено в `manual_cases.md`.
+- [Дошка Jira](https://netine.atlassian.net/jira/software/projects/KAN/boards/2) · [BUG-01 / KAN-29](https://netine.atlassian.net/browse/KAN-29) · [Код КП3](https://github.com/mishasubbota/NetLine/tree/main/KP3).
 - Попередні матеріали КП2 у docs/ поза kp3/ є історичними, а не новими доказами КП3.
