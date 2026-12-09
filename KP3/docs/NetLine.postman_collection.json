@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "NetLine КП №2 — ручні запити",
+    "name": "NetLine КП №3 — ручні API-запити",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -345,6 +345,24 @@
               "value": "{{adminToken}}",
               "type": "string"
             }
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET BUG-01 — надмірний ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/tariffs/9223372036854775808",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "tariffs",
+            "9223372036854775808"
           ]
         }
       }
