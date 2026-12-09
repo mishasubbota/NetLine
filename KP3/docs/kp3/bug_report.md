@@ -1,0 +1,5 @@
+# BUG-01 — надмірний числовий ID викликає HTTP 500
+Критичність: Major (помилка обробки некоректного введення; не блокує штатний каталог). Статус: виправлено в коді, регресія пройдена; картку Jira ще потрібно створити.
+Передумова: оригінальний КП2, ініціалізована SQLite. Крок: GET /api/tariffs/9223372036854775808. Очікувано: контрольована клієнтська помилка 400. Фактично: 500 Internal Server Error (`evidence/bug_before.txt`). Причина: Python int може перевищувати максимальне значення signed 64-bit SQLite INTEGER (9223372036854775807), при зв'язуванні SQL-параметра виникає OverflowError.
+Виправлення: app.py MAX_ID, ItemId = Annotated[int, ApiPath(gt=0, le=MAX_ID)]; обмеження le=MAX_ID у моделях Tariff.category_id і Register.tariff_id; власний handler RequestValidationError повертає 400. Виправлення поширено на маршрути з item_id. Схема БД не змінилась.
+Регресія: test_overflow_id_regression, test_overflow_body_regression, test_register_overflow_id; всі Passed. Повний повторний запуск 26/26. Після виправлення HTTP 400 з errors (http_observations.json). Інших підтверджених дефектів у межах виконаних перевірок не зафіксовано; це не доводить відсутності дефектів.

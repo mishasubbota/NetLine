@@ -1,0 +1,3 @@
+GET /api/tariffs/9223372036854775808
+HTTP 500
+Internal Server Error

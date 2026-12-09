@@ -1,0 +1,42 @@
+[
+  {
+    "id": "TC-01",
+    "status": "Blocked",
+    "actual": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at https://example.com/\nCall log:\n  - navigating to \"https://example.com/\", waiting until \"load\"\n"
+  },
+  {
+    "id": "TC-02",
+    "status": "Blocked",
+    "actual": "Locator.click: Timeout 3500ms exceeded.\nCall log:\n  - waiting for locator(\"#tariffs article a\").first\n"
+  },
+  {
+    "id": "TC-03",
+    "status": "Blocked",
+    "actual": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at https://example.com/register.html\nCall log:\n  - navigating to \"https://example.com/register.html\", waiting until \"load\"\n"
+  },
+  {
+    "id": "TC-04",
+    "status": "Blocked",
+    "actual": "Locator.fill: Timeout 3500ms exceeded.\nCall log:\n  - waiting for locator(\"#email\")\n"
+  },
+  {
+    "id": "TC-05",
+    "status": "Blocked",
+    "actual": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at https://example.com/login.html\nCall log:\n  - navigating to \"https://example.com/login.html\", waiting until \"load\"\n"
+  },
+  {
+    "id": "TC-06",
+    "status": "Blocked",
+    "actual": "Locator.fill: Timeout 3500ms exceeded.\nCall log:\n  - waiting for locator(\"#password\")\n"
+  },
+  {
+    "id": "TC-07",
+    "status": "Blocked",
+    "actual": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at https://example.com/tariff.html?id=999\nCall log:\n  - navigating to \"https://example.com/tariff.html?id=999\", waiting until \"load\"\n"
+  },
+  {
+    "id": "TC-08",
+    "status": "Passed",
+    "actual": "HTTP 201 → 200 → 200 → 200 → 404."
+  }
+]
